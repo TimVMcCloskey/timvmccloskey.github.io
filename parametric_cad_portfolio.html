@@ -1,26 +1,244 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tim McCloskey — Algorithmic 3D Modeling and Parametric CAD Automation</title>
-<style>
-:root{--bg:#0b0d10;--panel:#12161b;--panel2:#171c22;--text:#f4f6f8;--muted:#aeb8c2;--line:#2d353e;--red:#d44a40;--code:#0a0d11}
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Tim McCloskey — CAD Designer: Parametric Modeling and Automation</title><style>
+:root{--bg:#0b0d10;--panel:#12161b;--panel2:#171c22;--text:#f4f6f8;--muted:#aeb8c2;--line:#2d353e;--accent:#8fd3ff;--code:#0a0d11}
 *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.55}
 a{color:#dbe8f5} .wrap{max-width:1160px;margin:auto;padding:26px}.sheet{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(#11161b,#0d1115);box-shadow:0 20px 60px #0007}
 header{padding:52px 56px 42px;border-bottom:1px solid var(--line)} .nav-bar{display:flex;justify-content:space-between;align-items:center;gap:20px}.nav-link{font-size:.82rem;letter-spacing:.08em;color:var(--muted);text-decoration:none;border:1px solid #2a333c;border-radius:999px;padding:4px 12px;transition:border-color .15s,color .15s}.nav-link:hover{color:#fff;border-color:#59636e}.eyebrow{color:var(--muted);text-transform:uppercase;letter-spacing:.18em;font-size:.78rem}h1{font-size:clamp(2.5rem,6vw,5rem);line-height:.96;letter-spacing:-.045em;margin:10px 0 18px}.lead{font-size:1.18rem;color:#cbd2d9;max-width:850px;margin:0}.stack{margin-top:22px;color:var(--muted);font-size:.95rem}
 .hero img,.wide img{width:100%;display:block;background:#111;object-fit:contain}.hero img{max-height:760px}.caption{padding:15px 24px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);background:#0e1216}
-section{padding:42px 56px;border-top:1px solid var(--line)}h2{font-size:1.65rem;margin:0 0 18px;letter-spacing:-.02em}h3{margin:0 0 8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}.card p{color:#c7ced5;margin:.4em 0}.kicker{color:#e47b72;font-size:.78rem;text-transform:uppercase;letter-spacing:.15em;margin-bottom:8px}.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch}.step{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:18px;text-align:center;font-weight:650}.arrow{text-align:center;color:#6f7b86;margin-top:8px}.tech{display:flex;flex-wrap:wrap;gap:9px}.pill{padding:7px 11px;border:1px solid #3a444e;border-radius:999px;background:#151a20;color:#d7dde3;font-size:.88rem}pre{white-space:pre-wrap;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:22px;overflow:auto;color:#d9e2ea;font:14px/1.55 Consolas,"Courier New",monospace}.note{color:var(--muted);font-size:.9rem}.accent{color:#ef6b60}footer{padding:30px 56px;color:var(--muted);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+section{padding:42px 56px;border-top:1px solid var(--line)}h2{font-size:1.65rem;margin:0 0 18px;letter-spacing:-.02em}h3{margin:0 0 8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}.card p{color:#c7ced5;margin:.4em 0}.kicker{color:var(--accent);font-size:.78rem;text-transform:uppercase;letter-spacing:.15em;margin-bottom:8px}.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch}.step{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:18px;text-align:center;font-weight:650}.arrow{text-align:center;color:#6f7b86;margin-top:8px}.tech{display:flex;flex-wrap:wrap;gap:9px}.pill{padding:7px 11px;border:1px solid #3a444e;border-radius:999px;background:#151a20;color:#d7dde3;font-size:.88rem}pre{white-space:pre-wrap;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:22px;overflow:auto;color:#d9e2ea;font:14px/1.55 Consolas,"Courier New",monospace}.note{color:var(--muted);font-size:.9rem}.accent{color:var(--accent)}footer{padding:30px 56px;color:var(--muted);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:760px){.wrap{padding:0}.sheet{border-radius:0;border-left:0;border-right:0}header,section,footer{padding:32px 24px}.grid{grid-template-columns:1fr}.pipeline{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}h1{font-size:2.8rem}}
-</style></head>
-<body><div class="wrap"><main class="sheet">
-<header><div class="nav-bar"><div class="eyebrow">Tim McCloskey · Denver, Colorado</div><a class="nav-link" href="index.html">← CastVR</a></div><h1>Algorithmic 3D Modeling<br><span class="accent">and Parametric CAD Automation</span></h1><p class="lead">Combining a drafting background with computer graphics engineering, I create code-generated mechanical models and parametric CAD workflows.</p></header>
-<div class="hero"><img src="pipe_vise_assembled.png" alt="Assembled parametric pipe vise"><div class="caption"><strong>Parametric Pipe Vise Assembly.</strong> Scripted assembly rendered in Blender.</div></div>
-<div class="wide"><img src="pipe_vise_exploded.png" alt="Exploded view of parametric pipe vise"><div class="caption"><strong>Parametric Pipe Vise Exploded View</strong> rendered in Blender.</div></div>
+figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}figure img{display:block;width:100%;height:auto}figcaption{padding:18px}figcaption p{margin:5px 0;color:var(--muted)}.gallery figure img{height:310px;object-fit:contain;background:#181b20}.drawings img{aspect-ratio:4/3;object-fit:contain;background:white}.navs{display:flex;flex-wrap:wrap;gap:15px;margin-top:24px;font-size:.88rem}.navs a{text-decoration:none;color:var(--muted)}.hero img{max-height:650px;background:#ddd}.hero{border-bottom:1px solid var(--line)}.lead{max-width:850px}.actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}.actions a{border:1px solid var(--line);padding:9px 15px;border-radius:7px;text-decoration:none}h1{font-size:clamp(2rem,4.5vw,3.8rem);line-height:1.08}.name{font-size:1.15rem;letter-spacing:.14em;font-weight:700}.exploded img{max-height:690px;object-fit:contain;background:#303030}.param-grid{align-items:start}.param-grid pre,.code-example pre{white-space:pre;overflow-x:auto;font-size:13px}.code-example{margin-top:14px}.code-example pre{margin-bottom:0}.param-grid>div{min-width:0}
+.code-pair{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr);gap:16px;align-items:start;margin-top:16px}.code-pair>div{min-width:0}.code-pair h4{color:var(--accent);font-size:.9rem;margin:0 0 8px}.code-pair pre{font-size:12px;padding:14px;margin:0;white-space:pre;overflow:auto;max-width:100%}.code-example>.note:last-child{margin-top:16px}.code-pair pre:focus-visible{outline:2px solid var(--accent)}@media(max-width:900px){.code-pair{grid-template-columns:minmax(0,1fr)}}</style></head><body><div class="wrap"><main class="sheet"><header><div class="nav-bar"><div class="name">TIM MCCLOSKEY</div><a class="nav-link" href="index.html">← CastVR</a></div><p class="eyebrow">Denver, Colorado</p><h1>CAD Designer: <span class="accent">Parametric Modeling and Automation.</span></h1><p class="lead">Combining a drafting background with scientific visualization and backend software engineering, I create code-generated mechanical models and parametric CAD workflows.</p><div class="actions"><a href="assets/Tim_McCloskey_CAD_Resume.pdf">Résumé (PDF)</a><a href="mailto:tim.v.mccloskey@gmail.com">Email</a><a href="https://github.com/TimVMcCloskey">GitHub ↗</a><a href="https://www.linkedin.com/in/tim-mccloskey/">LinkedIn ↗</a></div><nav class="navs"><a href="#platforms">CAD platforms</a><a href="#drawings">Engineering drawings</a><a href="#automation">Parametric design</a><a href="#vr">VR</a><a href="#background">Background</a></nav></header>
+<div class="hero"><img alt="Pipe vise rendered in SolidWorks Visualize" src="assets/solidworks.png"/><div class="caption"><strong>Pipe Vise — SolidWorks Visualize.</strong> One mechanical assembly, implemented in four CAD environments.</div></div>
+<section id="platforms"><div class="kicker">01 / Case study</div><h2>From 2D plans to parametric CAD</h2><p>Starting with existing pipe vise exercise drawings, I recreated the mechanical assembly through code in build123d, Autodesk Fusion, Onshape and SolidWorks. The project explores how the same design intent can be expressed across different modeling APIs.</p><div class="grid gallery"><figure><img alt="Autodesk Fusion" loading="lazy" src="assets/fusion.png"/><figcaption><strong>Autodesk Fusion</strong><p>Python-based CAD modeling.</p></figcaption></figure><figure><img alt="Onshape" loading="lazy" src="assets/onshape.png"/><figcaption><strong>Onshape</strong><p>FeatureScript-based geometry.</p></figcaption></figure><figure><img alt="build123d" loading="lazy" src="assets/build123d.png"/><figcaption><strong>build123d — Assembled View</strong><p>Python-generated assembly rendered in Blender.</p></figcaption></figure><figure><img alt="Parametric Pipe Vise Exploded View" loading="lazy" src="assets/exploded.png"/><figcaption><strong>build123d — Exploded View</strong><p>Scripted assembly rendered in Blender.</p></figcaption></figure></div></section>
+<section id="drawings"><div class="kicker">02 / Technical documentation</div><h2>Engineering drawings</h2><p>Assembly documentation and dimensioned component drawings connect the 3D models to traditional drafting practice.</p><div class="grid drawings"><figure><a href="assets/assembly.pdf" rel="noopener" target="_blank"><img alt="Assembly · PV-ASM-001 engineering drawing" loading="lazy" src="assets/assembly.png"/></a><figcaption><strong>Assembly · PV-ASM-001</strong><p>Assembly views, balloons and bill of materials.</p><a href="assets/assembly.pdf" rel="noopener" target="_blank">Open full drawing (PDF) ↗</a></figcaption></figure><figure><a href="assets/fixed-jaw.pdf" rel="noopener" target="_blank"><img alt="Fixed Jaw · PV-001 engineering drawing" loading="lazy" src="assets/fixed-jaw.png"/></a><figcaption><strong>Fixed Jaw · PV-001</strong><p>Orthographic views and dimensioned mounting geometry.</p><a href="assets/fixed-jaw.pdf" rel="noopener" target="_blank">Open full drawing (PDF) ↗</a></figcaption></figure><figure><a href="assets/moving-jaw.pdf" rel="noopener" target="_blank"><img alt="Moving Jaw · PV-004 engineering drawing" loading="lazy" src="assets/moving-jaw.png"/></a><figcaption><strong>Moving Jaw · PV-004</strong><p>Section and detail views of the serrated jaw.</p><a href="assets/moving-jaw.pdf" rel="noopener" target="_blank">Open full drawing (PDF) ↗</a></figcaption></figure><figure><a href="assets/connecting-wedge.pdf" rel="noopener" target="_blank"><img alt="Connecting Wedge · PV-006 engineering drawing" loading="lazy" src="assets/connecting-wedge.png"/></a><figcaption><strong>Connecting Wedge · PV-006</strong><p>Section view and internal ACME thread specification.</p><a href="assets/connecting-wedge.pdf" rel="noopener" target="_blank">Open full drawing (PDF) ↗</a></figcaption></figure></div></section>
+<section id="automation"><div class="kicker">03 / Software development</div><h2>Software-Driven Parametric Design</h2><p>I define mechanical geometry through named dimensions, mathematical relationships and reusable modeling functions. The fixed jaw (PV-001) illustrates how the same design intent can be implemented independently in Onshape, Autodesk Fusion, SolidWorks and build123d.</p><div class="grid param-grid"><div><h3>Common design parameters</h3><p class="note">Shared naming and dimensions, shown in Python notation.</p><pre># Body dimensions (mm)
+body_width           = 228
+body_height          = 74
+body_depth           = 80
 
-<section><div class="kicker">Pipeline</div><h2>From parameters to complete engineering models</h2><div class="pipeline"><div class="step">Named<br>Parameters</div><div class="step">build123d</div><div class="step">Complete Mechanical<br>Parts and Assembly</div><div class="step">STEP / STL / glTF<br>Export</div><div class="step">Other CAD · 3D Printing · Blender<br>· Unreal Engine · CastVR</div></div><div class="card" style="margin-top:22px"><h3>From CAD to interactive VR</h3><p>The completed pipe-vise assembly is also imported into <strong>CastVR</strong>, my C/OpenGL/OpenXR application for interactive visualization of mechanical CAD assemblies. This extends the project from parametric geometry generation to interactive engineering visualization in VR.</p></div></section>
+# Trough dimensions
+trough_floor         = 30
+trough_height        = 44
+trough_depth         = 40
 
-<section><div class="kicker">Why scripted CAD</div><h2>Reproducible geometry for automation</h2><div class="grid"><div class="card"><h3>Parameter driven</h3><p>Dimensions are named values that can drive geometry consistently across revisions.</p></div><div class="card"><h3>Software-native workflow</h3><p>CAD models become source code: version control in Git, reusable in functions, testable, and suitable for automated generation of design variants.</p></div></div></section>
-<section><div class="kicker">Background</div><h2>Drafting + software + 3D geometry</h2><p class="lead" style="font-size:1rem">My background spans formal drafting, software engineering, and scientific 3D visualization. That combination is now focused on parametric CAD, computational geometry workflows, CAD automation, and software that creates, transforms, or visualizes engineering geometry.</p><p class="note" style="margin-top:16px">Working directly with scripted solid geometry provides a foundation for CAD automation across platforms. The project demonstrates transferable concepts including parametric construction, B-rep solids, Boolean operations, coordinate transforms, assembly positioning, and CAD data exchange.</p></section>
-<section><div class="kicker">Source</div><h2>Project repositories</h2><div class="grid"><div class="card"><h3>Parametric Pipe Vise — Source Code</h3><p><a href="https://github.com/TimVMcCloskey/scripted-cad">github.com/TimVMcCloskey/scripted-cad</a></p></div><div class="card"><h3>CastVR — Source Code</h3><p><a href="https://github.com/TimVMcCloskey/CastVR">github.com/TimVMcCloskey/CastVR</a></p></div></div></section>
-<footer><span>Tim McCloskey · Parametric CAD / Geometry Software Developer</span><span>Denver, Colorado</span></footer>
-</main></div></body></html>
+# Jaw profile dimensions
+jaw_side_width       = 40
+jaw_vertex_height    = 40
+
+# Mounting holes
+mounting_hole_radius = 10
+mounting_hole_x      = 54
+mounting_hole_y      = 52
+
+# Body holes
+body_hole_radius     = 10
+body_hole_x          = body_width / 2 - 20
+body_hole_z          = 0
+
+# Derived dimensions
+body_side            = body_width / 2</pre></div><div><h3>Parameter-driven geometry</h3><p class="note">The body profile is calculated from dimensions rather than fixed coordinates.</p><pre>raw_points = [
+    [0,                               0],
+    [body_width,                      0],
+    [body_width,                      trough_floor],
+    [body_width - jaw_side_width,     trough_floor],
+    [body_width - jaw_side_width,     body_height],
+    [body_width - 2 * jaw_side_width, body_height],
+    [body_side,                       jaw_vertex_height],
+    [2 * jaw_side_width,              body_height],
+    [jaw_side_width,                  body_height],
+    [jaw_side_width,                  trough_floor],
+    [0,                               trough_floor]
+]</pre><p>The profile is centered on the X axis and extruded symmetrically. FeatureScript uses equivalent expressions with explicit unit conversion.</p><p><a href="assets/fixed-jaw.pdf" rel="noopener" target="_blank">View fixed jaw engineering drawing (PV-001) ↗</a></p></div></div><h3 style="margin-top:28px">One part — four implementations</h3><p>Each example creates the main body using the corresponding reusable CAD library. The geometry is shared; the sketch, extrusion and positioning interfaces are platform-specific.</p><div class="card code-example"><h3>Onshape</h3><p class="note">FeatureScript · native dimensional units</p><div class="code-pair"><div><h4>Fixed jaw — main body</h4><pre tabindex="0">const jaw_points = makePolylineProfile(
+    raw_points, scaleX, scaleY, body_side
+);
+
+const body_sketch = polylineSketch(
+    cad, "body_sketch", frontPlane(), jaw_points
+);
+
+const body = extrudeSketch(
+    cad, "body", frontPlane(),
+    body_sketch, p.body_depth, true, false
+);</pre></div><div><h4>Reusable library — extrusion</h4><pre tabindex="0">export function extrudeSketch(
+    cad is map,
+    name is string,
+    skPlane is Plane,
+    profile is Query,
+    depth is ValueWithUnits,
+    symmetric is boolean,
+    flip is boolean) returns Query
+{
+    return makeExtrudeSketch(
+        cad.context,
+        cad.id + name,
+        skPlane,
+        profile,
+        depth,
+        symmetric,
+        flip
+    );
+}</pre><h4>Underlying library — FeatureScript operation</h4><pre tabindex="0">export function makeExtrudeSketch(
+    context is Context,
+    id is Id,
+    skPlane is Plane,
+    profile is Query,
+    depth is ValueWithUnits,
+    symmetric is boolean,
+    flip is boolean) returns Query
+{
+    // Start with the sketch plane normal
+    var direction = skPlane.normal;
+
+    // Reverse extrusion direction if requested
+    if (flip)
+    {
+        direction = -direction;
+    }
+
+    var params = {
+        "entities" : profile,
+        "direction" : direction,
+        "operationType" : NewBodyOperationType.NEW,
+        "endBound" : BoundingType.BLIND
+    };
+
+    if (symmetric)
+    {
+        params.endDepth = depth / 2;
+        params.startBound = BoundingType.BLIND;
+        params.startDepth = depth / 2;
+    }
+    else
+    {
+        params.endDepth = depth;
+    }
+
+    opExtrude(context, id + "ext", params);
+
+    return qCreatedBy(id + "ext", EntityType.BODY);
+}</pre></div></div><p class="note">The public helper delegates to makeExtrudeSketch, passing the feature context, ID and unit-aware depth. The underlying function handles direction and symmetric depth, invokes opExtrude, and returns a query for the resulting solid body.</p></div><div class="card code-example"><h3>Autodesk Fusion</h3><p class="note">Python · Fusion API</p><div class="code-pair"><div><h4>Fixed jaw — main body</h4><pre tabindex="0">body_sketch = cad.make_custom_profile_sketch(
+    root_comp, planes["xy"], raw_points
+)
+
+body = cad.extrude_sketch(
+    root_comp, body_sketch,
+    "body_depth / 2", symmetric=True
+)
+
+cad.translate(root_comp, body, -body_side, 0, 0)</pre></div><div><h4>Reusable library — extrusion</h4><pre tabindex="0">def extrude_sketch(root_comp, sketch, amount, symmetric=False,
+                   operation="new", target_body=None,
+                   profile_index=0, all_profiles=False,
+                   taper_angle=0.0, flip=False):
+    """
+    Extrude a sketch profile.
+    amount: mm number or param name string
+    flip:   True reverses direction (for cuts into a face from an offset plane)
+    """
+    extrudes = root_comp.features.extrudeFeatures
+
+    if all_profiles:
+        profile = adsk.core.ObjectCollection.create()
+        for p in sketch.profiles:
+            profile.add(p)
+    else:
+        profile = sketch.profiles.item(profile_index)
+
+    inp = extrudes.createInput(profile, _op(operation))
+
+    dist = _neg_val(amount) if flip else _val(amount)
+    inp.setDistanceExtent(symmetric, dist)
+
+    if taper_angle != 0.0:
+        inp.taperAngle = adsk.core.ValueInput.createByReal(
+            taper_angle * (math.pi / 180.0)
+        )
+
+    if target_body and operation in ("cut", "join"):
+        inp.participantBodies = [target_body]
+
+    feat = extrudes.add(inp)
+    return feat.bodies.item(0) if operation == "new" else feat</pre></div></div><p class="note">The helper selects sketch profiles, configures extrusion extent and operation, and returns the resulting body or feature.</p></div><div class="card code-example"><h3>SolidWorks</h3><p class="note">Python · COM API</p><div class="code-pair"><div><h4>Fixed jaw — main body</h4><pre tabindex="0">jaw_points = cad.make_polyline_profile(
+    raw_points, center_x=body_side
+)
+
+body_sketch = cad.make_polyline_sketch(
+    model, sketch_mgr, cad.PLANE_FRONT,
+    jaw_points, name="body_sketch"
+)
+
+body = cad.extrude_new(
+    model, feat_mgr, body_depth,
+    symmetric=True, name="fixed_jaw"
+)</pre></div><div><h4>Reusable library — extrusion</h4><pre tabindex="0">def extrude_new(model, feat_mgr, depth, symmetric=False,
+                flip=False, merge=True, name=None):
+
+    """
+    Extrude the last closed sketch as a new solid body.
+    depth: total depth (symmetric splits it both ways).
+    Returns the new IFeature.
+    """
+    d = m(depth / 2) if symmetric else m(depth)
+    #direction = not flip   # True = along normal, False = opposite
+
+    # FeatureExtrusion2: 23 parameters, stable across SW versions
+    feat = feat_mgr.FeatureExtrusion2(
+        not symmetric, # Sd
+        flip,          # Dir
+        False,         # Dir2
+        SW_END_BLIND,  # T1
+        SW_END_BLIND,  # T2
+        d,             # Depth1
+        d if symmetric else 0,  # Depth2
+        False,         # Dchk1
+        False,         # Dchk2
+        False,         # Ddir1
+        False,         # Ddir2
+        0.0,           # Dang1
+        0.0,           # Dang2
+        False,         # OffsetReverse1
+        False,         # OffsetReverse2
+        False,         # TranslateSurface1
+        False,         # TranslateSurface2
+        merge,         # Merge
+        True,          # UseFeatScope
+        True,          # UseAutoSelect
+        0,             # T1StartOffset type
+        0.0,           # T1StartOffset value
+        False          # FlipT1StartOffset
+    )
+
+    if feat is None:
+        raise RuntimeError("SolidWorks extrusion failed")
+
+    feat.Name = feature_name(name if name is not None else feat.Name)
+    return feat</pre></div></div><p class="note">The helper converts millimeters to API units, splits symmetric depth, configures the COM extrusion call and checks for failure.</p></div><div class="card code-example"><h3>build123d</h3><p class="note">Python · OpenCASCADE · algebra mode</p><div class="code-pair"><div><h4>Fixed jaw — main body</h4><pre tabindex="0">jaw_points = cad.make_polyline_profile(
+    raw_points, center_x=body_side
+)
+
+body_sketch = cad.make_polyline_sketch(jaw_points)
+
+body = cad.extrude_sketch(
+    body_sketch, body_depth, symmetric=True
+)</pre></div><div><h4>Reusable library — extrusion</h4><pre tabindex="0">def extrude_sketch(sketch, depth, symmetric=False,
+                   flip=False):
+    """
+    Extrude a sketch into a solid.
+
+    depth: total extrusion depth in mm.
+    symmetric: extrude equally in both directions.
+    flip: reverse extrusion direction.
+    """
+    amount = depth / 2 if symmetric else depth
+
+    if flip:
+        amount = -amount
+
+    return extrude(
+        sketch,
+        amount=amount,
+        both=symmetric
+    )</pre></div></div><p class="note">The helper accepts total depth in millimeters, divides it for symmetric extrusion and supports direction reversal. It delegates directly to build123d’s native extrude operation, generating solid geometry without a conventional interactive CAD application.</p></div><h3 style="margin-top:24px">AI-Assisted Development and Future Integration</h3><p>I use AI as an iterative development partner, reviewing code, debugging API behavior and inspecting the resulting geometry throughout the process.</p><p>By encapsulating platform-specific CAD operations behind concise, reusable software interfaces, these libraries reduce the amount of code required to generate mechanical models.</p><p>This architecture provides a foundation for AI-driven CAD automation, with the potential to reduce token consumption, minimize API-related errors and improve the consistency and reproducibility of generated models. The reusable modeling functions are also well suited to future integration with AI agents through the Model Context Protocol (MCP).</p><div class="actions"><a href="https://github.com/TimVMcCloskey/scripted-cad">View CAD source code ↗</a></div></section>
+<section id="vr"><div class="kicker">04 / Engineering visualization</div><h2>CastVR — interactive CAD visualization</h2><p>CastVR is my C, OpenGL and OpenXR application for interactive visualization of mechanical assemblies. Users can manipulate components and interact with the pipe vise mechanism in VR.</p><div class="actions"><a href="index.html">CastVR portfolio</a><a href="https://youtu.be/nq0Fe0w1MXU">Watch demonstration ↗</a><a href="https://github.com/TimVMcCloskey/CastVR">View source ↗</a></div></section>
+<section id="background"><div class="kicker">05 / Professional background</div><h2>Drafting, software engineering and scientific visualization</h2><div class="grid"><div class="card"><h3>Drafting and mechanical design</h3><p>Associate Degree in Drafting, Siebel School of Drafting, Denver, Colorado. My formal drafting background informs my approach to mechanical geometry, engineering drawings, dimensioning and assembly documentation. My current work extends that foundation into parametric CAD and software-driven modeling.</p></div><div class="card"><h3>Backend software engineering</h3><p><strong>Voyant Communications</strong> — migrated backend applications to Python 3 and developed Docker-based production services and automated data-processing software.</p><p><strong>Great-West Financial</strong> — developed Python data-processing tools and ported database software from Windows to Linux.</p></div><div class="card"><h3>Scientific computing and geometry</h3><p><strong>NSF Center for Novel High Voltage Materials</strong> — developed MATLAB image-analysis software for physical test data and Python software to transform and triangulate experimental geometry into finite-element data format.</p></div><div class="card"><h3>Scientific visualization</h3><p><strong>Bedford Institute of Oceanography / Atlantic Geoscience Centre</strong> — developed C/OpenGL software mapping geophysical data onto 3D ocean-floor models, along with map-projection transformations, seismic image processing and real-time research-vessel data acquisition.</p></div></div><p>These disciplines come together in my current CAD automation and CastVR projects: mechanical design intent, reproducible geometry, engineering documentation and interactive 3D visualization.</p></section><footer><span>Tim McCloskey · CAD Designer</span><span>Denver, Colorado</span></footer></main></div></body></html>
